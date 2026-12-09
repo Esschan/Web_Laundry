@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pencatatan Laundry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect x="5" y="3" width="30" height="34" rx="5" fill="#fff"/><rect x="9" y="7" width="8" height="3" rx="1.5" fill="#ffc93c"/><circle cx="20" cy="23" r="9" fill="#1f4fd8"/><path d="M12 24c3-3 5 2 8 0s5-3 8 0v2a8 8 0 0 1-16 0z" fill="#7fb0ff"/></svg>
+        </div>
+        <div>
+          <div class="brand-name" id="brandName">Laundry Bersih</div>
+          <div class="brand-sub" id="todayText"></div>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <a href="#beranda">Beranda</a>
+        <a href="#order">Order baru</a>
+        <a href="#transaksi">Transaksi</a>
+        <a href="#rekap">Rekap</a>
+        <a href="#pengaturan">Pengaturan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="demo-note">Website contoh. Data di bawah adalah data sampel dan hanya tersimpan di browser ini.</p>
+
+    <!-- ===== BERANDA ===== -->
+    <section id="hal-beranda" class="page">
+      <h1>Ringkasan hari ini</h1>
+      <div class="stats" id="statsHariIni"></div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h2>Perlu dikerjakan</h2>
+          <p class="muted">Cucian yang belum diambil, urut dari yang paling dekat jadwal selesainya.</p>
+          <div id="antrian" class="tags"></div>
+        </div>
+        <div class="panel">
+          <h2>Omzet 7 hari terakhir</h2>
+          <div id="chart7" class="bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ORDER BARU ===== -->
+    <section id="hal-order" class="page">
+      <h1>Order baru</h1>
+      <div class="grid2 order-grid">
+        <form id="formOrder" class="panel form" autocomplete="off">
+          <label for="fNama">Nama pelanggan</label>
+          <input id="fNama" list="daftarPelanggan" required placeholder="mis. Rina">
+          <datalist id="daftarPelanggan"></datalist>
+
+          <label for="fHp">No. WhatsApp</label>
+          <input id="fHp" inputmode="tel" required placeholder="08xxxxxxxxxx">
+
+          <label for="fLayanan">Layanan</label>
+          <select id="fLayanan"></select>
+
+          <label for="fBerat" id="lblBerat">Berat (kg)</label>
+          <input id="fBerat" type="number" min="0.1" step="0.1" value="3" required>
+
+          <label for="fCatatan">Catatan (opsional)</label>
+          <input id="fCatatan" placeholder="mis. jangan pakai pewangi">
+
+          <label class="check"><input type="checkbox" id="fLunas"> Sudah dibayar (lunas)</label>
+
+          <button type="submit" class="btn primary big">Simpan &amp; buat nota</button>
+        </form>
+
+        <div class="ticket" id="previewNota" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===== TRANSAKSI ===== -->
+    <section id="hal-transaksi" class="page">
+      <h1>Daftar transaksi</h1>
+      <div class="toolbar">
+        <input id="cari" type="search" placeholder="Cari nama, kode, atau no. HP">
+        <select id="filterStatus">
+          <option value="aktif">Belum diambil</option>
+          <option value="semua">Semua</option>
+          <option value="proses">Diproses</option>
+          <option value="selesai">Siap diambil</option>
+          <option value="diambil">Sudah diambil</option>
+          <option value="belum">Belum lunas</option>
+        </select>
+      </div>
+      <div class="scroll panel flush">
+        <table class="stack">
+          <thead>
+            <tr><th>Kode</th><th>Masuk</th><th>Pelanggan</th><th>Layanan</th><th class="num">Total</th><th>Status</th><th>Bayar</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="tbodyTransaksi"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="infoJumlah"></p>
+    </section>
+
+    <!-- ===== REKAP ===== -->
+    <section id="hal-rekap" class="page">
+      <div class="title-row">
+        <h1>Rekap bulanan</h1>
+        <div class="toolbar">
+          <input type="month" id="bulanRekap">
+          <button class="btn" id="btnSalinRekap" type="button">Salin rekap</button>
+        </div>
+      </div>
+      <div class="stats" id="statsRekap"></div>
+      <div class="panel">
+        <h2>Omzet per hari</h2>
+        <div id="chartBulan" class="cols"></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>Per layanan</h2>
+          <div class="scroll"><table><thead><tr><th>Layanan</th><th class="num">Order</th><th class="num">Jumlah</th><th class="num">Omzet</th></tr></thead><tbody id="tbodyLayanan"></tbody></table></div>
+        </div>
+        <div class="panel">
+          <h2>Pelanggan paling sering</h2>
+          <div class="scroll"><table><thead><tr><th>Nama</th><th class="num">Order</th><th class="num">Total belanja</th></tr></thead><tbody id="tbodyPelanggan"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PENGATURAN ===== -->
+    <section id="hal-pengaturan" class="page">
+      <h1>Pengaturan</h1>
+      <div class="grid2">
+        <form class="panel form" id="formUsaha">
+          <h2>Data usaha</h2>
+          <label for="sNama">Nama usaha</label><input id="sNama" required>
+          <label for="sAlamat">Alamat</label><input id="sAlamat">
+          <label for="sHp">No. WhatsApp usaha</label><input id="sHp">
+          <button class="btn primary" type="submit">Simpan</button>
+        </form>
+        <div class="panel">
+          <h2>Daftar harga</h2>
+          <div class="scroll"><table><thead><tr><th>Layanan</th><th>Harga</th><th>Estimasi</th></tr></thead><tbody id="tbodyHarga"></tbody></table></div>
+          <p class="muted">Ubah harga langsung di kolomnya. Order lama tetap memakai harga saat order dibuat.</p>
+        </div>
+      </div>
+      <div class="panel danger">
+        <h2>Data</h2>
+        <p class="muted">Kembalikan data contoh, atau kosongkan semua untuk mulai mencatat dari nol.</p>
+        <div class="row">
+          <button class="btn" id="btnReset" type="button">Isi ulang data contoh</button>
+          <button class="btn red" id="btnKosong" type="button">Kosongkan semua data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== MODAL NOTA ===== -->
+  <dialog id="dlgNota">
+    <div class="ticket" id="isiNota"></div>
+    <div class="row no-print">
+      <button class="btn primary" id="btnCetak" type="button">Cetak</button>
+      <button class="btn wa" id="btnWaNota" type="button">Kirim via WA</button>
+      <button class="btn" id="btnTutup" type="button">Tutup</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
